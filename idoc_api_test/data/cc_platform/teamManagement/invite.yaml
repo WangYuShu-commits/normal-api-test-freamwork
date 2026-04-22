@@ -1,0 +1,96 @@
+- # 用例001，获取邀请链接后续参数
+  url: ${Host}/api/v1/team/${super_admin_team_id}/invitationLink
+  method: GET
+  detail: 获取邀请链接后续参数
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  # GET请求用params，其它请求json类型用json，文件用file，否则置空
+  requestType: params
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      role: member
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..role
+      type: ==
+      value: "member"
+      AssertType:
+- # 用例002，访问生成的邀请链接
+  url: ${Host}/api/v1/team/info/${invite_parameter}
+  method: GET
+  detail: 获取邀请链接后续参数
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  # GET请求用params，其它请求json类型用json，文件用file，否则置空
+  requestType: params
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      fromAppShare: false
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..role
+      type: ==
+      value: "member"
+      AssertType:
+- # 用例003，重置邀请链接
+  url: ${Host}/api/v1/team/${super_admin_team_id}/resetInvitationLink
+  method: POST
+  detail: 重置邀请链接
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  # GET请求用params，其它请求json类型用json，文件用file，否则置空
+  requestType: json
+  data:
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+- # 用例004，访问被重置了的邀请链接
+  url: ${Host}/api/v1/team/info/${invite_parameter}
+  method: GET
+  detail: 访问被重置了的邀请链接
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  # GET请求用params，其它请求json类型用json，文件用file，否则置空
+  requestType: params
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      fromAppShare: false
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 413
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 无效的请求。
+      AssertType:

@@ -1,0 +1,16 @@
+- # 用例001
+  url: ${Host}/api/v1/app/allApp/${super_admin_team_id}?needAppSet=true
+  method: GET
+  detail: 超级管理员查看所有项目和项目集
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功

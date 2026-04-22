@@ -1,0 +1,21 @@
+member: 2@qa.com
+member__cookie:
+  ds.sid: ds:sess:821e587c-7631-4021-8ba0-744f4c59981c
+  ds.sid.sig: lyHVFpcySZK8zbPyt5o4yhquL4Y
+super_admin: 1@qa.com
+super_admin__cookie:
+  ds.sid: ds:sess:c2dc1fc8-92d1-4d8b-8f01-a8c589c44ad3
+  ds.sid.sig: AMiY6VNHvZkW2UPD2PbEpCMaBTc
+super_admin_team_id: gxnmvkxuld
+Host: http://192.168.0.152:5006
+member_id: 834538
+department_id: '101423'
+change_department_id: 101424
+change_join_projects_id: qfk6yKKBK
+member_first_id: 525366
+invite_url: http://192.168.0.152:5006/team/invitation/WH8_g0EULD
+invite_parameter: WH8_g0EULD
+project_id: U0yldR9G8
+appset_id: oCNB9I1BZ
+tag_id: 6aK3RVunl
+host: http://192.168.0.152:5006

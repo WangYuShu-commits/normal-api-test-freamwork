@@ -1,0 +1,25 @@
+- # 用例001
+  url: ${Host}/api/v1/app/appSet
+  method: PUT
+  detail: 超级管理员新建项目集
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    name: 新建项目集
+    appSetID:
+    tagID: all
+    teamID: ${super_admin_team_id}
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+    payload:
+      jsonpath: $..name
+      type: ==
+      value: 新建项目集

@@ -1,0 +1,16 @@
+- # 用例001
+  url: ${Host}/api/v1/team
+  method: PUT
+  detail: 超级管理员新建团队
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    name: "1"
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 407
+      AssertType:

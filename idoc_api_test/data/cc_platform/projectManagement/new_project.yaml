@@ -1,0 +1,29 @@
+- # 用例001
+  url: ${Host}/api/v1/app
+  method: PUT
+  detail: 超级管理员新建项目
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    path:
+    name: 新建项目
+    visibility: private
+    tagID: all
+    type: sub-design-app
+    appPathNodeID:
+    teamID: ${super_admin_team_id}
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+    payload:
+      jsonpath: $..name
+      type: ==
+      value: 新建项目

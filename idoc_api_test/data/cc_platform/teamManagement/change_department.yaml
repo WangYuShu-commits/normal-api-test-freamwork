@@ -1,0 +1,69 @@
+- # 用例001
+  url: ${Host}/api/v1/teamGroup/${super_admin_team_id}
+  method: PUT
+  detail: 超级管理员创建部门
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      name: "1"
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..name
+      type: ==
+      value: "1"
+      AssertType:
+- # 用例002
+  url: ${Host}/api/v1/member
+  method: PATCH
+  detail: 超级管理员设置成员部门
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      groupID: ${change_department_id}
+      teamID: ${super_admin_team_id}
+      members:
+        - ${member_id}
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+- # 用例003
+  url: ${Host}/api/v1/teamGroup/${super_admin_team_id}/${change_department_id}
+  method: DELETE
+  detail: 超级管理员删除部门
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:

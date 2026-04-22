@@ -1,0 +1,23 @@
+- # 用例001
+  url: ${Host}/api/v1/team?isNeedGuestTeams=true
+  method: GET
+  detail: 超级管理员获取团队ID
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: params
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    account:
+    password:
+    next:
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:

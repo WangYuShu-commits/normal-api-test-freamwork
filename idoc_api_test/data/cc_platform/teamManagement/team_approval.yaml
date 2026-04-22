@@ -1,0 +1,107 @@
+- # 用例001
+  url: ${Host}/api/v1/team/config/${super_admin_team_id}
+  method: PATCH
+  detail: 超级管理员开启审批
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    inviteCheck: true
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..inviteCheck
+      type: ==
+      value: True
+      AssertType:
+
+- # 用例002
+  url: ${Host}/api/v1/team/config/${super_admin_team_id}
+  method: PATCH
+  detail: 超级管理员关闭审批
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    inviteCheck: false
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..inviteCheck
+      type: ==
+      value: false
+      AssertType:
+
+- # 用例003
+  url: ${Host}/api/v1/team/config/${super_admin_team_id}
+  method: PATCH
+  detail: 超级管理员开启查看全部项目
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    superAdminViewAllApp: true
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..superAdminViewAllApp
+      type: ==
+      value: true
+      AssertType:
+
+- # 用例004
+  url: ${Host}/api/v1/team/config/${super_admin_team_id}
+  method: PATCH
+  detail: 超级管理员关闭查看全部项目
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    superAdminViewAllApp: false
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..superAdminViewAllApp
+      type: ==
+      value: false
+      AssertType:

@@ -1,0 +1,24 @@
+- # 用例001
+  url: ${Host}/api/v1/member/role/${super_admin_team_id}
+  method: PATCH
+  detail: 超级管理员对成员变更身份为协同人
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      role: "guest"
+      teamID: ${super_admin_team_id}
+      members:
+        - ${member_id}
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:

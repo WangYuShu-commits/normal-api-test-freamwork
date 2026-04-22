@@ -1,0 +1,46 @@
+- # 用例001
+  url: ${Host}/signin
+  method: POST
+  detail: 登录接口，超级管理员登录
+  headers:
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  requestType:
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    account: ${super_admin}
+    password: 123123
+    next: http://192.168.0.152:3006/app
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+- # 用例002
+  url: ${Host}/signin
+  method: POST
+  detail: 登录接口，成员登录
+  headers:
+    Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  requestType:
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+    account: ${member}
+    password: 123123
+    next: http://192.168.0.152:3006/app
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:

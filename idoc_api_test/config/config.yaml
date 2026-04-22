@@ -1,0 +1,18 @@
+ProjectName: cc的接口自动化
+
+# 执行的测试人员名称，用于生成信息发送给飞书机器人
+TestName: 刘萌栋
+
+# 域名
+Host: http://192.168.0.152:5006
+
+
+# super_admin账号
+super_admin: 1@qa.com
+
+# member账号
+member: 2@qa.com
+
+# 飞书机器人
+webhook: https://open.feishu.cn/open-apis/bot/v2/hook/5d4a49d3-49db-4bf4-966b-53ba7d360f29
+# 剩下的是飞书机器人的配置、邮件的配置等内容

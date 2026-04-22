@@ -1,0 +1,76 @@
+- # 用例001，新建项目
+  url: ${Host}/api/v1/app
+  method: PUT
+  detail: 超级管理员创建部门
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      path: ""
+      name: 新项目
+      visibility: private
+      tagID: all
+      type: sub-design-app
+      appPathNodeID:
+      teamID: ${super_admin_team_id}
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+    payload:
+      jsonpath: $..name
+      type: ==
+      value: "新项目"
+      AssertType:
+- # 用例002，超级管理员给成员设置参与项目
+  url: ${Host}/api/v1/app/updateMemberJoinApps
+  method: POST
+  detail: 超级管理员给成员设置参与项目
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+    # 请求类型：params 是以url拼接的形式请求，json则传的是json串
+      teamID: ${super_admin_team_id}
+      userID: ${member_first_id}
+      addAppIDArr:
+        - ${change_join_projects_id}
+      removeAppIDArr: []
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
+- # 用例003，超级管理员删除项目
+  url: ${Host}/api/v1/app/${change_join_projects_id}
+  method: DELETE
+  detail: 超级管理员删除项目
+  headers:
+    Content-Type: application/json;charset=UTF-8
+  requestType: json
+  data:
+  resp:
+    code:
+      jsonpath: $.code
+      type: ==
+      value: 0
+      AssertType:
+    msg:
+      jsonpath: $.message
+      type: ==
+      value: 成功
+      AssertType:
